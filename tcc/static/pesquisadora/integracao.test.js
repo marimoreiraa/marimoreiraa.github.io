@@ -131,8 +131,8 @@ function timestampLocal(hora, minuto) {
   return { seconds: new Date(2026, 10, 18, hora, minuto).getTime() / 1000 };
 }
 
-describe("integracao das metricas com a pesquisadora", () => {
-  test("carrega logs do Firestore e atualiza metricas e tabela no DOM", async () => {
+describe("Suíte de Testes de Integração - Métricas e Pesquisadora", () => {
+  test("CT-IT-01: carrega logs do Firestore e atualiza metricas e tabela no DOM", async () => {
     // Arrange
     const pagina = criarPagina([
       {
@@ -167,7 +167,7 @@ describe("integracao das metricas com a pesquisadora", () => {
     expect(pagina.elementos.get("tabela-gargalos-body").innerHTML).toContain("15 min");
   });
 
-  test("filtra participante pelo seletor e recalcula as metricas exibidas", async () => {
+  test("CT-IT-02: filtra participante pelo seletor e recalcula as metricas exibidas", async () => {
     // Arrange
     const pagina = criarPagina([
       {
@@ -200,7 +200,7 @@ describe("integracao das metricas com a pesquisadora", () => {
     expect(pagina.elementos.get("historico-logs-body").innerHTML).not.toContain("ana@example.com");
   });
 
-  test("exporta CSV usando as metricas e os dados renderizados da interface", async () => {
+  test("CT-IT-03: exporta CSV usando as metricas e os dados renderizados da interface", async () => {
     // Arrange
     const pagina = criarPagina([
       {
